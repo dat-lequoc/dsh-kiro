@@ -203,6 +203,22 @@ describe('Kiro model discovery', () => {
     expect(models[2]?.maxTokensBounds).toBeUndefined()
   })
 
+  it('reads each model’s credit multiplier and ignores a malformed one', () => {
+    const models = parseAvailableModels({
+      models: [
+        { modelId: 'claude-opus-5.5', rateMultiplier: 2.0, rateUnit: 'Credit' },
+        { modelId: 'claude-haiku-5.5', rateMultiplier: 0.06, rateUnit: 'Credit' },
+        { modelId: 'broken', rateMultiplier: '2', rateUnit: '' },
+        { modelId: 'negative', rateMultiplier: -1 },
+      ],
+    })
+    expect(models[0]).toMatchObject({ rateMultiplier: 2, rateUnit: 'Credit' })
+    expect(models[1]).toMatchObject({ rateMultiplier: 0.06, rateUnit: 'Credit' })
+    expect(models[2]?.rateMultiplier).toBeUndefined()
+    expect(models[2]?.rateUnit).toBeUndefined()
+    expect(models[3]?.rateMultiplier).toBeUndefined()
+  })
+
   it('ignores a malformed or inverted max_tokens declaration', () => {
     expect(parseMaxTokensBounds({ properties: { max_tokens: { type: 'string' } } })).toBeUndefined()
     expect(parseMaxTokensBounds({ properties: { max_tokens: { type: 'integer' } } })).toBeUndefined()

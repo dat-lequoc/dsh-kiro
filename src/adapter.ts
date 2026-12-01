@@ -162,6 +162,22 @@ export interface KiroCatalogModel {
    * and to no other.
    */
   maxTokensBounds?: { minimum: number; maximum: number }
+  /**
+   * Credits one request spends relative to the account's base rate, from the
+   * catalog's `rateMultiplier` (for example `2` for Claude Opus 5.5, `0.06`
+   * for Claude Haiku 5.5). Absent when the catalog does not state one.
+   */
+  rateMultiplier?: number
+  /** Unit the multiplier is counted in, from the catalog's `rateUnit` (`Credit`). */
+  rateUnit?: string
+}
+
+/**
+ * Short multiplier label such as `2x` or `0.06x`, or `undefined` when the
+ * catalog states none. Rounded to two decimals so float noise never shows.
+ */
+export function rateMultiplierLabel(model: Pick<KiroCatalogModel, 'rateMultiplier'>): string | undefined {
+  return model.rateMultiplier === undefined ? undefined : `${Number(model.rateMultiplier.toFixed(2))}x`
 }
 
 /**
@@ -337,11 +353,19 @@ async function prepareImages(
 
 /** Describe one catalog entry for selector consumers. */
 function modelInfo(provider: string, model: KiroCatalogModel): LlmModelInfo {
+  // The selector shows only the name and description, so the credit
+  // multiplier rides on both: the name for a glance, the description in words.
+  const rate = rateMultiplierLabel(model)
+  const name = model.name ?? model.id
+  const description = [
+    rate === undefined ? undefined : `${rate} ${model.rateUnit ?? 'Credit'} rate`,
+    model.description,
+  ].filter(part => part !== undefined).join(' · ')
   return {
     provider,
     id: model.id,
-    name: model.name ?? model.id,
-    ...model.description === undefined ? {} : { description: model.description },
+    name: rate === undefined ? name : `${name} · ${rate}`,
+    ...description.length === 0 ? {} : { description },
     inputModalities: model.inputModalities ?? ['text'],
   }
 }

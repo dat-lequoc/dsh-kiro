@@ -63,4 +63,20 @@ describe('Kiro model publication', () => {
     await expect(instance.listModels('kiro')).resolves.toEqual([expect.objectContaining({ id: 'thinking' })])
     await expect(instance.resolveModel('kiro', 'plain')).resolves.toMatchObject({ id: 'plain' })
   })
+
+  it('shows each model’s credit multiplier in the selector name and description', async () => {
+    const instance = adapter(connection({
+      models: [
+        { id: 'claude-opus-5.5', name: 'Claude Opus 5.5', description: '1M context', rateMultiplier: 2, rateUnit: 'Credit' },
+        { id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', rateMultiplier: 0.06 },
+        { id: 'plain', name: 'Plain' },
+      ],
+    }))
+    const models = await instance.listModels('kiro')
+    expect(models[0]).toMatchObject({ name: 'Claude Opus 5.5 · 2x', description: '2x Credit rate · 1M context' })
+    expect(models[1]).toMatchObject({ name: 'Claude Haiku 5.5 · 0.06x', description: '0.06x Credit rate' })
+    // A model whose catalog states no multiplier keeps its plain label.
+    expect(models[2]).toMatchObject({ name: 'Plain' })
+    expect(models[2]?.description).toBeUndefined()
+  })
 })

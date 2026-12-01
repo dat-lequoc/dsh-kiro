@@ -66,7 +66,20 @@ export interface KiroCatalogModel {
         minimum: number;
         maximum: number;
     };
+    /**
+     * Credits one request spends relative to the account's base rate, from the
+     * catalog's `rateMultiplier` (for example `2` for Claude Opus 5.5, `0.06`
+     * for Claude Haiku 5.5). Absent when the catalog does not state one.
+     */
+    rateMultiplier?: number;
+    /** Unit the multiplier is counted in, from the catalog's `rateUnit` (`Credit`). */
+    rateUnit?: string;
 }
+/**
+ * Short multiplier label such as `2x` or `0.06x`, or `undefined` when the
+ * catalog states none. Rounded to two decimals so float noise never shows.
+ */
+export declare function rateMultiplierLabel(model: Pick<KiroCatalogModel, 'rateMultiplier'>): string | undefined;
 /**
  * Validated connection facts for one operation. The plugin's
  * `resolveAdapterOptions` is the one explicit resolve step producing this

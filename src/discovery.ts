@@ -31,6 +31,8 @@ interface WireModel {
   supportedInputTypes?: unknown
   tokenLimits?: unknown
   additionalModelRequestFieldsSchema?: unknown
+  rateMultiplier?: unknown
+  rateUnit?: unknown
 }
 
 /**
@@ -287,6 +289,10 @@ function parseModelPage(body: unknown): KiroCatalogModel[] {
         effortSchemaPath: effort.schemaPath,
       },
       ...maxTokensBounds === undefined ? {} : { maxTokensBounds },
+      ...typeof model.rateMultiplier === 'number' && Number.isFinite(model.rateMultiplier) && model.rateMultiplier >= 0
+        ? { rateMultiplier: model.rateMultiplier }
+        : {},
+      ...typeof model.rateUnit === 'string' && model.rateUnit.length > 0 ? { rateUnit: model.rateUnit } : {},
     })
   }
   return models
