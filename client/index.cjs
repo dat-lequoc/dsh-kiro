@@ -74,6 +74,7 @@ window.__ModuleLoader__.load({
       signingIn: 'Working…',
       logout: 'Sign out',
       usage: 'Usage',
+      rate: 'rate',
       refreshUsage: 'Refresh usage',
       refreshingUsage: 'Refreshing…',
       quotaUnlimited: 'no limit',
@@ -171,6 +172,7 @@ window.__ModuleLoader__.load({
       signingIn: '处理中…',
       logout: '退出',
       usage: '使用量',
+      rate: '倍率',
       refreshUsage: '刷新使用量',
       refreshingUsage: '刷新中…',
       quotaUnlimited: '无限制',
@@ -374,7 +376,7 @@ textarea.dshk-input{min-height:78px;resize:vertical;font-family:ui-monospace,SFM
 .dshk-quota:hover{background:#f3f4f6}.dshk-quota:disabled{cursor:progress;opacity:.6}
 .dshk-quota-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#10b981}
 .dshk-quota-low .dshk-quota-dot{background:#f59e0b}.dshk-quota-critical .dshk-quota-dot{background:#ef4444}
-.dshk-usage{display:grid;gap:11px;margin-top:13px;padding-top:13px;border-top:1px solid #eef0f3}.dshk-usage-row{display:grid;gap:6px}.dshk-usage-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12px}.dshk-usage-name{font-weight:650}.dshk-usage-metric{color:#64748b;text-align:right}.dshk-bar{height:6px;overflow:hidden;border-radius:999px;background:#eef0f3}.dshk-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#6366f1)}.dshk-usage-foot{display:flex;justify-content:space-between;gap:12px;color:#94a3b8;font-size:10px}
+.dshk-rate{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:10.5px;font-weight:650;line-height:16px}.dshk-usage{display:grid;gap:11px;margin-top:13px;padding-top:13px;border-top:1px solid #eef0f3}.dshk-usage-row{display:grid;gap:6px}.dshk-usage-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12px}.dshk-usage-name{font-weight:650}.dshk-usage-metric{color:#64748b;text-align:right}.dshk-bar{height:6px;overflow:hidden;border-radius:999px;background:#eef0f3}.dshk-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b5cf6,#6366f1)}.dshk-usage-foot{display:flex;justify-content:space-between;gap:12px;color:#94a3b8;font-size:10px}
 .dshk-context{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #eef0f3}
 .dshk-context-label{font-size:12px;font-weight:650;color:#4b5563}
 .dshk-context-input{width:112px}
@@ -393,7 +395,7 @@ textarea.dshk-input{min-height:78px;resize:vertical;font-family:ui-monospace,SFM
 .dshk-account-actions{display:flex;flex:none;gap:6px}
 .dshk-danger{color:#b91c1c}
 @media(max-width:620px){.dshk-grid{grid-template-columns:1fr}.dshk-field-wide{grid-column:auto}.dshk-auth-url-row{align-items:stretch;flex-direction:column}.dshk-head{align-items:flex-start;flex-direction:column}.dshk-usage-top{align-items:flex-start;flex-direction:column;gap:2px}.dshk-usage-metric{text-align:left}.dshk-model-sub{white-space:normal}.dshk-account{align-items:flex-start;flex-direction:column}.dshk-account-actions{flex-wrap:wrap}}
-@media(prefers-color-scheme:dark){.dshk-notice{background:#0f2a1a;color:#86efac}.dshk-wrap{color:#f3f4f6}.dshk-card,.dshk-modal{border-color:#303642;background:#171a21}.dshk-modal-head{border-color:#303642}.dshk-status,.dshk-model{background:#1d2129;border-color:#303642;color:#d1d5db}.dshk-model:hover{border-color:#8b5cf6;background:#282333}.dshk-btn,.dshk-input,.dshk-method{border-color:#434b59;background:#20242d;color:#f3f4f6}.dshk-method:hover{border-color:#8b5cf6;background:#282333}.dshk-method-icon{background:#332a52;color:#c4b5fd}.dshk-close:hover{background:#272c35}.dshk-form,.dshk-usage{border-color:#303642}.dshk-context{border-color:#303642}.dshk-context-label{color:#d1d5db}.dshk-field{color:#d1d5db}.dshk-code{border-color:#4338ca;background:#272447;color:#c7d2fe}.dshk-bar{background:#303642}.dshk-plan{background:#332a52;color:#c4b5fd}.dshk-link-btn{color:#c4b5fd}.dshk-quota{border-color:#434b59;background:#20242d;color:#d1d5db}.dshk-quota:hover{background:#282333}.dshk-account{background:#1d2129;border-color:#303642}.dshk-account-active{border-color:#8b5cf6;background:#282333}.dshk-account-sub{color:#9ca3af}.dshk-danger{color:#fca5a5}}
+@media(prefers-color-scheme:dark){.dshk-notice{background:#0f2a1a;color:#86efac}.dshk-wrap{color:#f3f4f6}.dshk-card,.dshk-modal{border-color:#303642;background:#171a21}.dshk-modal-head{border-color:#303642}.dshk-status,.dshk-model{background:#1d2129;border-color:#303642;color:#d1d5db}.dshk-model:hover{border-color:#8b5cf6;background:#282333}.dshk-btn,.dshk-input,.dshk-method{border-color:#434b59;background:#20242d;color:#f3f4f6}.dshk-method:hover{border-color:#8b5cf6;background:#282333}.dshk-method-icon{background:#332a52;color:#c4b5fd}.dshk-close:hover{background:#272c35}.dshk-form,.dshk-usage{border-color:#303642}.dshk-context{border-color:#303642}.dshk-context-label{color:#d1d5db}.dshk-field{color:#d1d5db}.dshk-code{border-color:#4338ca;background:#272447;color:#c7d2fe}.dshk-bar{background:#303642}.dshk-plan,.dshk-rate{background:#332a52;color:#c4b5fd}.dshk-link-btn{color:#c4b5fd}.dshk-quota{border-color:#434b59;background:#20242d;color:#d1d5db}.dshk-quota:hover{background:#282333}.dshk-account{background:#1d2129;border-color:#303642}.dshk-account-active{border-color:#8b5cf6;background:#282333}.dshk-account-sub{color:#9ca3af}.dshk-danger{color:#fca5a5}}
 `
       document.head.appendChild(style)
     }
@@ -1120,7 +1122,11 @@ textarea.dshk-input{min-height:78px;resize:vertical;font-family:ui-monospace,SFM
                   onChange: (event) => toggleModel(model.id, event.target.checked),
                 }),
                 React.createElement('span', { className: 'dshk-model-text' },
-                  React.createElement('span', { className: 'dshk-model-name' }, model.name),
+                  React.createElement('span', { className: 'dshk-model-name' }, model.name,
+                    // Credit multiplier from the live catalog, so the cost of a model is visible where it is chosen.
+                    Number.isFinite(model.rateMultiplier) && React.createElement('span', {
+                      className: 'dshk-rate', title: `${model.rateUnit || 'Credit'} ${t('rate')}`,
+                    }, `${formatAmount(model.rateMultiplier)}x`)),
                   React.createElement('span', { className: 'dshk-model-sub', title: metadata }, metadata)))
               }))),
         authOpen && React.createElement('div', {

@@ -246,6 +246,8 @@ async function modelPayload(
       reasoningEfforts: model.reasoningEfforts
         ?? (model.thinking === false ? ['off'] : ['off', 'low', 'medium', 'high']),
       defaultReasoningEffort: model.defaultReasoningEffort,
+      rateMultiplier: model.rateMultiplier,
+      rateUnit: model.rateUnit,
       enabled: model.enabled,
     })),
   }
