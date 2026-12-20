@@ -3,7 +3,7 @@
   "description": "Kiro provider for DeepSeek Harness with multi-method login, usage, model controls, and token/profile refresh",
   "version": "0.1.20",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": {
     "name": "Dat LQ.",
     "url": "https://github.com/dat-lequoc"

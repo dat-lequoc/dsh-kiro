@@ -345,4 +345,4 @@ The Kiro transport foundation is derived under MIT from [caopu16/dsh-llm-kiro](h
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE) covers original work by dat-lequoc. The upstream Kiro transport retains its MIT license.

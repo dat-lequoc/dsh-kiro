@@ -319,4 +319,4 @@ Kiro 传输基础在 MIT 许可下源自 [caopu16/dsh-llm-kiro](https://github.c
 
 ## 许可
 
-MIT
+Dat LQ. 的原创部分采用 [MITNC-1.0](LICENSE)，上游 Kiro 传输代码沿用 MIT 许可。
